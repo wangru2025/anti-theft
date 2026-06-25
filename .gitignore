@@ -1,0 +1,17 @@
+# Build outputs
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Local/editor files
+.vscode/
+.idea/
+*.swp
+*.tmp
+
+# Logs
+*.log
+
