@@ -1,25 +1,20 @@
-# Anti-Theft
+# anti-theft
 
-A Windows tray application that monitors USB device removal, laptop AC power removal, and optional keyboard activity. When a protected event is detected, it raises system volume, unmutes audio if configured, and loops an alarm sound until the stop hotkey is pressed.
+This program exists for a slightly embarrassing reason. I often get so deep into vibe coding that I lose track of everything around me, and my dad has a habit of taking my computer away. The important part is that once he takes it, he does not give it back. So I made this program.
 
 [中文说明](README.zh-CN.md)
 
 ## Features
 
-- Runs in the system tray without a console window.
-- Monitors USB device changes and laptop AC power unplug events.
-- Triggers an alarm only when a monitored removal happens while the app is running.
-- Plays `jb.wav` in a loop during alarm.
-- Stops the current alarm with `Ctrl + Alt + Shift + Win + F1`.
-- Toggles keyboard detection with `Ctrl + Alt + Win + L`.
-- Optional setting to restore the previous system volume and mute state after stopping an alarm.
-- Native Win32 settings window with keyboard navigation.
+It works somewhat like a simple anti-tamper lock. It monitors USB devices and the laptop power adapter. If something is plugged in or unplugged unexpectedly, it turns the system volume up to 100 and starts screaming through the alarm sound.
+
+I also added a keyboard detection mode. As the name suggests, it watches for keyboard presses. Once a key press is detected, it triggers the same loud alarm behavior.
 
 ## Requirements
 
 - Windows
 - Go 1.26 or newer
-- GitHub dependencies listed in `go.mod`
+- Dependencies listed in `go.mod`
 
 ## Build
 
@@ -27,22 +22,18 @@ A Windows tray application that monitors USB device removal, laptop AC power rem
 go build -ldflags "-H=windowsgui" -o anti-theft.exe .
 ```
 
-The generated executable expects `jb.wav` and `ding.wav` to be in the same working directory when run.
+When running the generated executable, `jb.wav` and `ding.wav` must be in the same working directory as the executable.
 
 ## Hotkeys
 
-- `Ctrl + Alt + Shift + Win + F1`: stop the current alarm and turn off keyboard detection if it is enabled.
+- `Ctrl + Alt + Shift + Win + F1`: stop the current alarm. If keyboard detection is enabled, this also disables keyboard detection.
 - `Ctrl + Alt + Win + L`: toggle keyboard detection. A short ding sound plays when keyboard detection starts.
 
 ## Settings
 
-Open the tray icon menu and choose **Software Settings**. Available settings:
+Right-click the tray icon and choose **Software Settings**. You can configure:
 
-- Unmute when alarm starts.
-- Alarm target volume.
-- Restore volume state when alarm stops.
-
-## Notes
-
-This app is intended for personal device monitoring on Windows. Test the alarm volume in a controlled environment before relying on it.
+- Whether to unmute when the alarm starts.
+- The system volume to set during alarm.
+- Whether to restore the previous volume and mute state when the alarm stops.
 
